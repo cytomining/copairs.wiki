@@ -6,3 +6,5 @@ Mean Average Precision (mAP) can be used to indicate the degree to which degree 
 * defining groups of profiles for comparison using user-defined rules based on metadata
 * assessing intra- and inter-group similarity by calculating the mAP score
 * using permutation testing to determine the statistical significance of the mAP score
+
+See more information on how to define parameters [here](https://github.com/cytomining/copairs/wiki/Defining-parameters).
