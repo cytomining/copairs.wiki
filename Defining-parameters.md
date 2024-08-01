@@ -36,7 +36,7 @@ Other parameters,
 
 * **meta :** takes dataframe as input. A dataframe with only the metadata associated with the profiles should be provided.
 * **features :** takes a numpy array as an input. An numpy array of all feature values without any NaNs.
-batch_size - takes integer as input. This will be the total number of pairs that will be considered for computing AP values. 
+* **batch_size:** takes integer as input. This will be the total number of pairs that will be considered for computing AP values. 
 
 **Note:** Define the parameters of the function in the order they appear in the function call. 
 
