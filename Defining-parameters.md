@@ -22,13 +22,13 @@ We will consider a small sample dataset to understand how parameters can be defi
 Suppose a user is interested in computing the AP of the treated samples against the controls, profiles of two different perturbations will be considered a positive pair, and a pair of control and perturbed profiles will be considered a negative pair. Let’s see how we can define the parameters for this particular case:
 
 The following two parameters define the positive pairs, 
-* **pos_sameby** - takes a list as input. A positive pair is defined using this parameter. In the example above, the perturbed groups are positive pairs, and any metadata that identifies a particular sample to be a perturbed sample can be provided here. In this case, it will be the column ‘Metadata_pertrubation’. e.g pos_sameby = [‘Metadata_pertrubation’]
+* **pos_sameby** - takes a list as input. A positive pair is defined using this parameter. In the example above, the perturbed groups are positive pairs, and any metadata that identifies a particular sample as a perturbed sample can be provided here. In this case, it will be the column ‘Metadata_perturbation’. e.g pos_sameby = [‘Metadata_perturbation’]
 
-* **pos_diffby** - takes a list as input. This parameter defines the profiles that should not be considered as a positive pair while computing the metrics. For example, if we would like to avoid the replicates of treated/perturbed samples from the same plate or well position, then metadata of those replicatescan be provided here. In this case, we will use ‘Metadata_plate’ as the input. e.g pos_diffby = [‘Metadata_plate’]
+* **pos_diffby** - takes a list as input. This parameter defines the profiles that should not be considered as a positive pair while computing the metrics. For example, if we would like to avoid replicates of treated/perturbed samples from the same plate or well position, then metadata of those replicates can be provided here. In this case, we will use ‘Metadata_plate’ as the input. e.g pos_diffby = [‘Metadata_plate’]
 
 The following two parameters define the negative pairs, 
 
-* **neg_sameby** - takes a list as input. This helps in restricting the ‘neg_diffby’ samples that should be considered for calculating the metrics. If one is interested in taking the negative samples only from the same plate as the perturbed samples are, then ‘Metadata_plate’ can be given here. This ensures that control profiles from different plates are excluded for the calculation.  e.g neg_sameby = [‘Metadata_plate’]
+* **neg_sameby** - takes a list as input. This helps restrict the ‘neg_diffby’ samples that should be considered for calculating the metrics. If one is interested in taking the negative samples only from the same plate as the perturbed samples are, then ‘Metadata_plate’ can be given here. This ensures that control profiles from different plates are excluded for the calculation.  e.g neg_sameby = [‘Metadata_plate’]
 
 * **neg_diffby** - takes a list as input. neg_diffby allows us to define what the perturbed samples need to be compared against (i.e whether to be compared against the controls or other perturbed samples). In this specific example, since we intend to differentiate the perturbed samples from the controls ‘Metadata_sample_type’ serves as the input data. e.g neg_diffby = [‘Metadata_sample_type’]
 
